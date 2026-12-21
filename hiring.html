@@ -239,7 +239,7 @@ function groups() {
     { id: 'stage', title: 'Stage', opts: STAGES.map(s => [s.key, s.label]), test: (c, v) => stageOf(c).key === v },
     { id: 'role', title: 'Role wanted', opts: data.roles.map(r => [r, r]), test: (c, v) => list(c.roles).includes(v) },
     { id: 'exp', title: 'Experience', opts: ['None', '1–2 events', '3–5 events', '6+ events'].map(x => [x, x]), test: (c, v) => expKey(c) === v },
-    { id: 'days', title: 'Days available', opts: [['all', 'All days'], ['some', 'Some days']], test: (c, v) => v === 'all' ? daysOf(c) >= data.eventDays.length : daysOf(c) < data.eventDays.length },
+    ...(data.eventDays.length ? [{ id: 'days', title: 'Days available', opts: [['all', 'All days'], ['some', 'Some days']], test: (c, v) => v === 'all' ? daysOf(c) >= data.eventDays.length : daysOf(c) < data.eventDays.length }] : []),
     { id: 'lang', title: 'Speaks', opts: langs.map(x => [x, x]), test: (c, v) => list(c.languages).includes(v) },
     { id: 'nat', title: 'Nationality', opts: topNat.map(x => [x, x]), test: (c, v) => (c.nationality || '—').trim() === v },
     { id: 'score', title: 'Score', opts: ['80+', '60–79', '40–59', 'Under 40'].map(x => [x, x]), test: (c, v) => scoreBand(c) === v },
@@ -289,7 +289,7 @@ function render() {
   const scrollY = window.scrollY;
   root.innerHTML = `
     <div class="topbar">
-      <h1><img src="evento-logo.svg" alt="Evento Solutions" style="height:22px;vertical-align:-4px;margin-right:10px;background:#fff;border-radius:6px;padding:3px 6px">ADGM Staffing — 2026</h1>
+      <h1><img src="evento-logo.svg" alt="Evento Solutions" style="height:22px;vertical-align:-4px;margin-right:10px;background:#fff;border-radius:6px;padding:3px 6px">Evento Solutions Staffing</h1>
       <div class="tabs">
         <button class="tab ${tab === 'dash' ? 'on' : ''}" data-tab="dash">Dashboard</button>
         <button class="tab ${tab === 'intv' ? 'on' : ''}" data-tab="intv">Interviews${upcoming ? ` (${upcoming})` : ''}</button>
@@ -341,7 +341,7 @@ function dashView() {
   const n = Math.max(1, cs.length);
   const cov = [
     ['Speak Arabic', cs.filter(c => list(c.languages).includes('Arabic')).length],
-    ['All event days', cs.filter(c => daysOf(c) >= data.eventDays.length).length],
+    ...(data.eventDays.length ? [['All event days', cs.filter(c => daysOf(c) >= data.eventDays.length).length]] : []),
     ['3+ events experience', cs.filter(c => /3|6\+/.test(c.experience)).length],
     ['Can attend training', cs.filter(c => c.training === 'Yes').length],
     ['Work-ready visa', cs.filter(visaOk).length],
@@ -420,7 +420,7 @@ function tableView(rows) {
       <td>${esc(c.role || '—')}</td>
       <td>${esc(c.experience || '—')}</td>
       <td>${esc(c.english ? c.english + '/5' : '—')}</td>
-      <td>${daysOf(c)}/${data.eventDays.length}</td>
+      <td>${data.eventDays.length ? daysOf(c) + '/' + data.eventDays.length : '—'}</td>
       <td>${esc(c.languages || '—')}</td>
       <td>${esc(c.nationality || '—')}</td>
       <td>${docPill(c)}</td>
@@ -526,7 +526,7 @@ function openDrawer(id) {
 }
 function driveThumb(url) { const m = String(url).match(/\/d\/([\w-]+)/); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w200` : url; }
 function docsBox(c) {
-  const exp = d => !d ? '<span class="sub">—</span>' : d < c.docsValidUntil ? `<b style="color:var(--red)">${esc(d)} · expired before event</b>` : `<span style="color:var(--green)">${esc(d)} ✓</span>`;
+  const exp = d => !d ? '<span class="sub">—</span>' : d < c.docsValidUntil ? `<b style="color:var(--red)">${esc(d)} · expired</b>` : `<span style="color:var(--green)">${esc(d)} ✓</span>`;
   const link = (u, l) => u ? `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">📎 ${l}</a>` : `<span class="btn" style="opacity:.5">${l} — missing</span>`;
   const national = /national/i.test(c.visa);
   return `<div class="card" style="margin:12px 0;padding:12px">
