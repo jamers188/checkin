@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>ADGM Staffing Dashboard</title>
+<title>Evento Solutions Staffing Dashboard</title>
 <style>
   :root {
     --bg: #eef1f5; --card: #ffffff; --ink: #0f172a; --muted: #64748b; --line: #e2e8f0; --soft: #f8fafc;
@@ -272,7 +272,7 @@ function toggle(group, val, only) {
 // ---------- shell ----------
 function gate(msg) {
   root.innerHTML = `<div class="gate">
-    <img src="evento-logo.svg" alt="Evento Solutions" style="height:32px"><div class="sub" style="margin-top:10px">ADGM</div><h2 style="margin:4px 0 0">Staffing dashboard</h2>
+    <img src="evento-logo.svg" alt="Evento Solutions" style="height:32px"><div class="sub" style="margin-top:10px">Evento Solutions</div><h2 style="margin:4px 0 0">Staffing dashboard</h2>
     <p class="sub">Enter the admin key to open the dashboard.</p>
     <form id="g"><input id="k" type="password" placeholder="Admin key" autocomplete="current-password" required>
     <button class="btn pri" style="width:100%;margin-top:10px;padding:10px">Open</button></form>
@@ -503,6 +503,7 @@ function openDrawer(id) {
     ${docsBox(c)}
     <div class="kv">
       <div>Email</div><div>${esc(c.email)}</div><div>Phone</div><div>${esc(c.phone)}</div>
+      <div>Alternative contact</div><div>${esc(c.emergency || '—')}</div><div></div><div></div>
       <div>Age</div><div>${esc(c.age || '—')}</div><div>Nationality</div><div>${esc(c.nationality || '—')}</div>
       <div>Lives in UAE</div><div>${esc(c.inUae)}</div><div>Visa</div><div>${esc(c.visa)}</div>
       <div>Wants</div><div>${esc(c.roles)}</div><div>Experience</div><div>${esc(c.experience)}</div>
