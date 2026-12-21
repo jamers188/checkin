@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Apply – ADGM Event Staff</title>
+<title>Apply – Evento Solutions Event Staff</title>
 <style>
   :root { --brand: #2583C5; --brand2: #1b6aa3; --ink: #0f172a; --muted: #64748b; --line: #dbe3ec; --bg: #f2f6fa; --card: #fff;
     --ok: #15803d; --okbg: #dcfce7; --bad: #b91c1c; --badbg: #fee2e2; }
@@ -56,7 +56,7 @@
 <body>
 <div class="banner"><div class="in">
   <img src="../evento-logo.svg" alt="Evento Solutions">
-  <h1>ADGM — Event Staff Recruitment</h1>
+  <h1>Evento Solutions — Event Staff Recruitment</h1>
   <p class="sub">7–10 December 2026 · Al Maryah Island, Abu Dhabi</p>
   <span class="pill">WE'RE HIRING</span>
 </div></div>
@@ -74,6 +74,13 @@
       <input type="email" id="email" autocomplete="email" required>
       <label class="f" for="phone">Mobile / WhatsApp number <span class="req">*</span></label>
       <input type="tel" id="phone" autocomplete="tel" placeholder="+971 50 123 4567" required>
+      <label class="f" for="altName">Alternative contact – full name <span class="req">*</span></label>
+      <p class="hint">Someone we can call if we can't reach you. Their number must be different from yours.</p>
+      <input type="text" id="altName" required>
+      <div class="grid2">
+        <div><label class="f" for="altPhone">Alternative contact number <span class="req">*</span></label><input type="tel" id="altPhone" placeholder="+971 50 765 4321" required></div>
+        <div><label class="f" for="altRel">Relation to you <span class="req">*</span></label><select id="altRel" required><option value="">Choose…</option><option>Parent</option><option>Spouse</option><option>Brother / Sister</option><option>Son / Daughter</option><option>Other relative</option><option>Friend</option><option>Other</option></select></div>
+      </div>
       <div class="grid2">
         <div><label class="f" for="age">Age <span class="req">*</span></label><input type="number" id="age" min="14" max="80" inputmode="numeric" required></div>
         <div><label class="f" for="nationality">Nationality <span class="req">*</span></label><input type="text" id="nationality" required></div>
@@ -224,14 +231,14 @@ $('f').addEventListener('submit', async ev => {
   const national = pick('visa')[0] === NATIONAL;
   const langs = pick('langs').concat(v('langOther') ? v('langOther').split(/[,/]/).map(s => s.trim()).filter(Boolean) : []);
   const p = {
-    name: v('name'), email: v('email'), phone: v('phone'), age: v('age'), nationality: v('nationality'),
+    name: v('name'), email: v('email'), phone: v('phone'), altName: v('altName'), altPhone: v('altPhone'), altRel: v('altRel'), age: v('age'), nationality: v('nationality'),
     inUae: pick('inUae')[0], visa: pick('visa')[0], roles: pick('roles'), langs: langs, english: pick('english')[0],
     experience: pick('experience')[0], days: pick('days'), training: pick('training')[0], cv: v('cv'), about: v('about'),
     adfw: pick('adfw')[0], finance: pick('finance')[0], expDetails: v('expDetails'),
     passportExp: v('passportExp'), eidExp: v('eidExp'), visaExp: national ? '' : v('visaExp'), files: {},
   };
   const need = [
-    [p.name, 'Full name'], [p.email, 'Email address'], [p.phone, 'Mobile number'], [p.age, 'Age'], [p.nationality, 'Nationality'],
+    [p.name, 'Full name'], [p.email, 'Email address'], [p.phone, 'Mobile number'], [p.altName, 'Alternative contact name'], [p.altPhone, 'Alternative contact number'], [p.altRel, 'Relation'], [p.age, 'Age'], [p.nationality, 'Nationality'],
     [p.inUae, 'Living in the UAE'], [p.visa, 'Visa / work status'],
     [files.photo, 'Passport-size photo'], [files.passport, 'Passport copy'], [p.passportExp, 'Passport expiry date'],
     [files.eid, 'Emirates ID'], [p.eidExp, 'Emirates ID expiry date'],
@@ -242,6 +249,9 @@ $('f').addEventListener('submit', async ev => {
   ].filter(([val]) => !val).map(([, l]) => l);
   if (need.length) return fail('Please complete: ' + need.join(', ') + '.');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)) return fail('Please enter a valid email address.');
+  const digits = s => { let d = s.replace(/\D/g, ''); if (d.startsWith('00')) d = d.slice(2); return d.slice(-9); };
+  if (digits(p.altPhone).length < 7) return fail('Please enter a valid alternative contact number.');
+  if (digits(p.altPhone) === digits(p.phone)) return fail('The alternative contact number must be different from your own number.');
   if (!$('consent').checked) return fail('Please tick the confirmation box at the end of the form.');
   ['photo', 'passport', 'eid'].concat(national ? [] : ['visa']).forEach(k => { p.files[k] = files[k]; });
 
